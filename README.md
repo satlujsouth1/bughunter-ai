@@ -51,11 +51,11 @@ Each test can also be viewed as standard Playwright Test code (`@playwright/test
 | `public/` | BugHunter web page |
 | `demo/` | DemoMart practice shop (bugs can be "fixed" from the BugHunter page) |
 | `data/`, `results/` | Saved tests and screenshots (created automatically, not committed) |
-| `docs/AI_Bug_Reporter_Agent.pptx` | Project presentation |
+| `docs/AI_Bug_Reporter_Full_Flow.pptx` | Project presentation |
 
 ## Presentation
 
-See [`docs/AI_Bug_Reporter_Agent.pptx`](docs/AI_Bug_Reporter_Agent.pptx).
+See [`docs/AI_Bug_Reporter_Full_Flow.pptx`](docs/AI_Bug_Reporter_Full_Flow.pptx).
 
 ## Author
 
