@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BugHunter AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>🎯 BugHunter AI</h1>
+    <p class="sub">Report a bug → AI writes a Playwright test → it runs automatically → saved for regression</p>
+  </div>
+  <div id="status" class="chip">Checking…</div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1. Report a bug</h2>
+    <label for="url">Page URL</label>
+    <input id="url" value="http://localhost:8000/demo/">
+    <label for="description">What goes wrong?</label>
+    <textarea id="description" rows="3" placeholder="e.g. Clicking 'Add to cart' on Laptop does not change the cart count"></textarea>
+    <label for="expected">What should happen?</label>
+    <textarea id="expected" rows="2" placeholder="e.g. Cart count should become 1"></textarea>
+    <div class="row">
+      <button id="report-btn">Report bug &amp; auto-test</button>
+      <span class="hint">Examples: <a href="#" data-ex="0">cart</a> · <a href="#" data-ex="1">login</a> · <a href="#" data-ex="2">search</a></span>
+    </div>
+    <div id="progress" class="progress hidden"></div>
+  </section>
+
+  <section class="card hidden" id="result-card">
+    <h2>2. Automatic test result</h2>
+    <div id="result"></div>
+  </section>
+
+  <section class="card">
+    <div class="row between">
+      <h2>3. Regression suite</h2>
+      <div class="row">
+        <label class="toggle"><input type="checkbox" id="demo-fixed"> Demo shop: developer fixed the bugs</label>
+        <button id="run-all-btn">▶ Run all tests</button>
+      </div>
+    </div>
+    <div id="suite-summary" class="summary"></div>
+    <table>
+      <thead><tr><th>ID</th><th>Test</th><th>Last result</th><th>History</th><th></th></tr></thead>
+      <tbody id="suite"></tbody>
+    </table>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

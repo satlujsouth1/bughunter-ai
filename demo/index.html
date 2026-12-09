@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DemoMart - Practice Shop</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #f6f7fb; color: #1f2937; }
+  header { background: #111827; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+  main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+  section { background: #fff; border-radius: 10px; padding: 18px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  h2 { margin-top: 0; font-size: 18px; }
+  label { display: block; margin: 8px 0 4px; font-size: 14px; }
+  input { padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; width: 240px; }
+  button { padding: 8px 14px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+  .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .product { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; }
+  .msg { margin-top: 10px; font-weight: bold; }
+  .error { color: #dc2626; } .ok { color: #16a34a; }
+  #banner { font-size: 12px; padding: 4px 10px; border-radius: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <strong>🛒 DemoMart</strong>
+  <span>Cart: <span id="cart-count" data-testid="cart-count">0</span> items</span>
+</header>
+<main>
+  <p id="banner"></p>
+
+  <section>
+    <h2>Login</h2>
+    <label for="username">Username</label>
+    <input id="username" placeholder="Username">
+    <label for="password">Password</label>
+    <input id="password" type="password" placeholder="Password">
+    <p><button id="login-btn">Log in</button></p>
+    <div id="login-msg" class="msg" role="status"></div>
+  </section>
+
+  <section>
+    <h2>Search products</h2>
+    <input id="search" placeholder="Search products" aria-label="Search products">
+    <button id="search-btn">Search</button>
+    <div id="search-msg" class="msg" role="status"></div>
+  </section>
+
+  <section>
+    <h2>Products</h2>
+    <div class="products" id="products"></div>
+  </section>
+</main>
+
+<script>
+// DemoMart has 3 deliberate bugs. The BugHunter server can switch them off ("fixed")
+// so you can show a test going from FAIL to PASS after a fix.
+const PRODUCTS = ["Laptop", "Headphones", "Keyboard"];
+let fixed = false;
+let cart = 0;
+
+function renderProducts(list) {
+    document.getElementById("products").innerHTML = list.map(p => `
+        <div class="product">
+            <h3>${p}</h3>
+            <button aria-label="Add ${p} to cart" onclick="addToCart()">Add to cart</button>
+        </div>`).join("");
+}
+
+function addToCart() {
+    cart++;
+    // BUG 1: the cart counter is not updated while bugs are on.
+    if (fixed) document.getElementById("cart-count").textContent = cart;
+}
+
+document.getElementById("login-btn").onclick = () => {
+    const user = document.getElementById("username").value.trim();
+    const pass = document.getElementById("password").value;
+    const msg = document.getElementById("login-msg");
+    // BUG 2: an empty password is accepted while bugs are on.
+    const emptyPasswordBlocked = fixed && !pass;
+    if (!user || emptyPasswordBlocked) {
+        msg.className = "msg error";
+        msg.textContent = "Username and password are required";
+    } else if (user === "demo" && (pass === "demo123" || !fixed)) {
+        msg.className = "msg ok";
+        msg.textContent = "Welcome, demo!";
+    } else {
+        msg.className = "msg error";
+        msg.textContent = "Invalid username or password";
+    }
+};
+
+document.getElementById("search-btn").onclick = () => {
+    const q = document.getElementById("search").value.trim();
+    // BUG 3: search is case-sensitive while bugs are on ("laptop" finds nothing).
+    const found = PRODUCTS.filter(p => fixed ? p.toLowerCase().includes(q.toLowerCase()) : p.includes(q));
+    document.getElementById("search-msg").textContent =
+        found.length ? "Found: " + found.join(", ") : "No products found";
+    renderProducts(found.length ? found : PRODUCTS);
+};
+
+fetch("/api/demo").then(r => r.json()).catch(() => ({ fixed: false })).then(state => {
+    fixed = state.fixed;
+    const b = document.getElementById("banner");
+    b.textContent = fixed ? "Version 1.1 (bugs fixed)" : "Version 1.0 (has known bugs)";
+    b.style.background = fixed ? "#dcfce7" : "#fee2e2";
+    renderProducts(PRODUCTS);
+});
+</script>
+</body>
+</html>

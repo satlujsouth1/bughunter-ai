@@ -1,0 +1,15 @@
+# Secrets - never commit your OpenRouter key
+key.txt
+.env
+
+# Dependencies
+node_modules/
+
+# Local test data and screenshots (created automatically)
+data/
+results/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
